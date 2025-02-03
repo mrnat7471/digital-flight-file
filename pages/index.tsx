@@ -43,11 +43,11 @@ export default function IndexPage() {
   return (
     <DefaultLayout>
       <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-        <div className="inline-block max-w-xl text-center justify-center">
-          <span className={"text-4xl font-bold"}>
-            Omnibyte Technologies Legal Portal
-          </span>
-          <div>
+        <div className="inline-block max-w-xl justify-center">
+          <div className={"text-4xl font-bold pb-5"}>
+            Omnibyte Technologies Legal
+          </div>
+          <div className={"text-left"}>
             This website serves as a central hub for all our company’s policies, terms, and legal documents. Here, you’ll find comprehensive information about our data privacy practices, terms of service, cookie policies, and other important legal agreements.
             <br />
             <br />
