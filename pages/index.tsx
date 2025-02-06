@@ -9,6 +9,11 @@ const legalDocuments = [
     lastUpdated: "3rd February 2025",
     href: "/documents/service-level-agreement.pdf",
   },
+  {
+    title: "UK Information Commissioner's Office Registration",
+    lastUpdated: null,
+    href: "https://ico.org.uk/ESDWebPages/Entry/ZB329937",
+  },
 ];
 
 const ProjectsLegalDocuments = [
@@ -22,8 +27,8 @@ const ProjectsLegalDocuments = [
       },
       {
         title: "Terms of Service",
-        lastUpdated: "10th March 2023",
-        href: "https://tracksim.app/legal/terms",
+        lastUpdated: "6th February 2025",
+        href: "/documents/tracksim/terms-of-service.pdf",
       },
     ],
   },
@@ -32,8 +37,8 @@ const ProjectsLegalDocuments = [
     documents: [
       {
         title: "Privacy Policy",
-        lastUpdated: "27th May 2022",
-        href: "https://primevtc.com/privacy",
+        lastUpdated: "6th February 2025",
+        href: "/documents/prime-vtc/privacy-policy.pdf",
       },
     ],
   },
@@ -67,7 +72,7 @@ export default function IndexPage() {
               <Card key={index} isPressable as={Link} href={doc.href} target={"_blank"}>
                 <CardBody className={"p-10"}>
                   <h1 className={"font-bold text-xl"}>{doc.title}</h1>
-                  <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>
+                  {doc.lastUpdated && <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>}
                 </CardBody>
               </Card>
             ))}
@@ -82,7 +87,7 @@ export default function IndexPage() {
                 <Card key={index} isPressable as={Link} href={doc.href} target={"_blank"}>
                   <CardBody className={"p-10"}>
                     <h1 className={"font-bold text-xl"}>{doc.title}</h1>
-                    <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>
+                    {doc.lastUpdated && <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>}
                   </CardBody>
                 </Card>
               ))}
