@@ -22,8 +22,8 @@ const ProjectsLegalDocuments = [
     documents: [
       {
         title: "Privacy Policy",
-        lastUpdated: "8th March 2023",
-        href: "https://tracksim.app/legal/privacy",
+        lastUpdated: "7th February 2025",
+        href: "/documents/tracksim/privacy-policy.pdf",
       },
       {
         title: "Terms of Service",
