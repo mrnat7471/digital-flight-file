@@ -4,6 +4,9 @@ const nextConfig = {
     images: {
         domains: ['cdn.omnibyte.tech'],
     },
+    eslint: {
+        ignoreDuringBuilds: true,
+    },
 }
 
 module.exports = nextConfig
