@@ -1,101 +1,92 @@
-import { Card, CardBody } from "@heroui/card";
-import DefaultLayout from "@/layouts/default";
-import {Divider} from "@heroui/divider";
-import {Link} from "@heroui/link";
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
+import { Button, TableColumn, Input, Table, TableBody, TableCell, TableHeader, TableRow, Card, CardBody } from '@heroui/react'
 
-const legalDocuments = [
-  {
-    title: "Service Level Agreement",
-    lastUpdated: "3rd February 2025",
-    href: "/documents/service-level-agreement.pdf",
-  },
-  {
-    title: "UK Information Commissioner's Office Registration",
-    lastUpdated: null,
-    href: "https://ico.org.uk/ESDWebPages/Entry/ZB329937",
-  },
-];
+import { createFlight, listFlights, deleteFlight } from '@/utils'
 
-const ProjectsLegalDocuments = [
-  {
-    project: "TrackSim",
-    documents: [
-      {
-        title: "Privacy Policy",
-        lastUpdated: "7th February 2025",
-        href: "/documents/tracksim/privacy-policy.pdf",
-      },
-      {
-        title: "Terms of Service",
-        lastUpdated: "6th February 2025",
-        href: "/documents/tracksim/terms-of-service.pdf",
-      },
-    ],
-  },
-  {
-    project: "Prime Logistics",
-    documents: [
-      {
-        title: "Privacy Policy",
-        lastUpdated: "6th February 2025",
-        href: "/documents/prime-vtc/privacy-policy.pdf",
-      },
-    ],
-  },
-];
+export default function Home() {
+    const [flights, setFlights] = useState<string[]>([])
+    const [newFlightId, setNewFlightId] = useState('')
+    const router = useRouter()
 
-export default function IndexPage() {
-  return (
-    <DefaultLayout>
-      <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-        <div className="inline-block max-w-xl justify-center">
-          <div className={"text-4xl font-bold pb-5"}>
-            Omnibyte Technologies Legal
-          </div>
-          <div className={"text-left"}>
-            This website serves as a central hub for all our company’s policies, terms, and legal documents. Here, you’ll find comprehensive information about our data privacy practices, terms of service, cookie policies, and other important legal agreements.
-            <br />
-            <br />
-            We are committed to transparency and ensuring our clients, partners, and users fully understand their rights and responsibilities when interacting with our services. Our policies are regularly updated to stay in line with industry regulations and best practices.
-            <br />
-            <br />
-            For any legal inquiries, please contact us at{" "}
-            <Link href={"mailto:legal@omnibyte.tech"}>legal@omnibyte.tech</Link>
-            .
-          </div>
-        </div>
-        <Divider className={"my-5"} />
-        <div className={"w-full"}>
-          <h1 className={"text-2xl font-bold mb-5"}>Legal Documents</h1>
-          <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
-            {legalDocuments.map((doc, index) => (
-              <Card key={index} isPressable as={Link} href={doc.href} target={"_blank"}>
-                <CardBody className={"p-10"}>
-                  <h1 className={"font-bold text-xl"}>{doc.title}</h1>
-                  {doc.lastUpdated && <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>}
+    const refreshFlights = () => {
+        setFlights(listFlights())
+    }
+
+    const handleCreate = () => {
+        const id = newFlightId.trim().toUpperCase()
+        if (!id || flights.includes(id)) return
+        createFlight(id)
+        setNewFlightId('')
+        refreshFlights()
+    }
+
+    const handleDelete = (id: string) => {
+        deleteFlight(id)
+        refreshFlights()
+    }
+
+    const handleView = (id: string) => {
+        router.push(`/flight/${id}`)
+    }
+
+    useEffect(() => {
+        refreshFlights()
+    }, [])
+
+    return (
+        <main className="min-h-screen p-4">
+            <h1 className="text-3xl font-bold text-center mb-6">Flight Report Dashboard</h1>
+
+            <Card className="max-w-xl mx-auto mb-6">
+                <CardBody className="p-4 flex flex-col sm:flex-row gap-2">
+                    <Input
+                        placeholder="Enter Outbound Flight No"
+                        value={newFlightId}
+                        onChange={(e) => setNewFlightId(e.target.value)}
+                        className="text-lg"
+                    />
+                    <Button onPress={handleCreate} className="text-lg">
+                        Create Flight
+                    </Button>
                 </CardBody>
-              </Card>
-            ))}
-          </div>
-        </div>
-        <Divider className={"my-5"} />
-        {ProjectsLegalDocuments.map((project, index) => (
-          <div key={index} className={"w-full"}>
-            <h1 className={"text-2xl font-bold mb-5"}>{project.project}</h1>
-            <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
-              {project.documents.map((doc, index) => (
-                <Card key={index} isPressable as={Link} href={doc.href} target={"_blank"}>
-                  <CardBody className={"p-10"}>
-                    <h1 className={"font-bold text-xl"}>{doc.title}</h1>
-                    {doc.lastUpdated && <p className={"text-xs"}>Last Updated: {doc.lastUpdated}</p>}
-                  </CardBody>
-                </Card>
-              ))}
-            </div>
-            <Divider className={"my-5"} />
-          </div>
-        ))}
-      </section>
-    </DefaultLayout>
-  );
+            </Card>
+
+            <Card className="max-w-3xl mx-auto">
+                <CardBody className="p-4">
+                    <Table>
+                        <TableHeader>
+                            <TableColumn className="w-12">#</TableColumn>
+                            <TableColumn>Flight ID</TableColumn>
+                            <TableColumn className="text-right">Actions</TableColumn>
+                        </TableHeader>
+                        <TableBody>
+                            {flights.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={3} className="text-center text-gray-500 py-4">
+                                        No flights found.
+                                    </TableCell>
+                                </TableRow>
+                            ) : (
+                                flights.map((id, index) => (
+                                    <TableRow key={id}>
+                                        <TableCell>{index + 1}</TableCell>
+                                        <TableCell>{id}</TableCell>
+                                        <TableCell className="flex justify-end gap-2">
+                                            <Button variant="flat" size="sm" onClick={() => handleView(id)}>
+                                                View
+                                            </Button>
+                                            <Button variant="flat" size="sm" onClick={() => handleDelete(id)}>
+                                                Delete
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </CardBody>
+            </Card>
+        </main>
+    )
 }
